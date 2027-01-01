@@ -135,6 +135,22 @@ export function App() {
     showToast(`Загружены демо-данные: ${demoSessions.length} тренировок за 3 месяца`);
   };
 
+  const handleClearData = () => {
+    if (
+      !window.confirm(
+        'Очистить загруженную историю тренировок? Программа тренировок при этом сохранится.',
+      )
+    ) {
+      return;
+    }
+    setState((prev) => ({
+      ...prev,
+      sessions: [],
+      sourceLabel: 'Нет загруженных тренировок',
+    }));
+    showToast('История тренировок очищена');
+  };
+
   const handleImportFile = async (file: File) => {
     try {
       const text = await file.text();
@@ -237,6 +253,11 @@ export function App() {
           <button type="button" className="btn btn-secondary" onClick={handleLoadDemo}>
             <SparkleIcon /> Демо-данные (3 мес.)
           </button>
+          {state.sessions.length > 0 && (
+            <button type="button" className="btn btn-danger" onClick={handleClearData}>
+              Очистить данные
+            </button>
+          )}
         </div>
       </aside>
 
